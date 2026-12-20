@@ -37,10 +37,12 @@ class AnotherLengthyClass {
 interface AnotherLengthyInterface extends AnotherLengthyClass {}
 // Extracts the classes interface and leaves the implementation behind
 // This would be the same as:
+/*
 interface AnotherLengthyInterface {
-    length: number;
+    readonly length: number;
     readonly str: string;
 }
+*/
 
 // To make a hash object: {[index: string | number]: }
 type NumberHash = {[index: string]: number};

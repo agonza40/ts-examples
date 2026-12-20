@@ -17,7 +17,7 @@ let n: number = 0,
 
 let x = 10;
 
-x = 'alala'; // Compiler error because inferred type is number.
+// x = 'alala'; // Compiler error because inferred type is number.
 
 // Checks like these can reduce bugs by up to 15%!
 // http://ttendency.cs.ucl.ac.uk/projects/type_study/documents/type_study.pdf
@@ -30,7 +30,8 @@ let y: Num = 1;
 // This will come in handy later
 
 // Literal types
-let t: true = false;
+// let t: true = false; // Compiler error because false is not true.
+let t: true = true;
 t = true;
 
 let z: 0 = 0;

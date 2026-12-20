@@ -24,23 +24,16 @@ export interface InputAction {
 export type Action = ClickAction | InputAction;
 
 export interface State {
-    timesClicked: number,
-    value: string
+    readonly timesClicked: number,
+    readonly value: string
 }
 
 export function update(state: State, action: Action): State {
-    const nextState: State = {
-        timesClicked: state.timesClicked,
-        value: state.value
-    };
-
     switch (action.type) {
         case 'click':
-            nextState.timesClicked += 1;
-        break;
+            return { ...state, timesClicked: state.timesClicked + 1 };
         case 'input':
-            nextState.value = action.value;
-        break;
+            return { ...state, value: action.value };
     }
-    return nextState;
+    return { ...state };
 }
